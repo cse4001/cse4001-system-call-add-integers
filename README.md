@@ -4,7 +4,7 @@
 
 >  **Assignment number**: 4
 >
-> **Assignment name**: `add-integers-syscall`
+> **Assignment name**: `asst4-add-integers-syscall`
 
 ---
 
