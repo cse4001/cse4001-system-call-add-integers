@@ -148,7 +148,7 @@ int main(){
 To test the system call, just run the following command: 
 
 ```bash
-sys161 kernel p testbin/test_sum_integers
+sys161 kernel p testbin/test_add_integers
 ```
 
 The expected output (considering the hardcoded input values given in these instructions) is:
