@@ -94,7 +94,7 @@ The variable `retval` will be passed by reference to the function, which is C-la
 err = sys_add_two_integers(..., ..., &retval);
 ```
 
-The kernel-level implementation of `sys_add_three_integers` looks like:
+The kernel-level implementation of `sys_add_two_integers` looks like:
 
 ```c
 int sys_add_two_integers(int a, int b, int* retval_ptr)
@@ -118,8 +118,9 @@ To print the result of the `add_two_integers()` from the test program, you will 
 The implementation of the kernel-level version of `print_int` is:  
 
 ```c
-void sys_print_string(const char *msg, int x) {
+int print_int(const char *msg, int x) {
 	kprintf("%s%d\n", msg, x);
+	return 0; /* Success */
 }
 ```
 
@@ -148,7 +149,7 @@ int main(){
 To test the system call, just run the following command: 
 
 ```bash
-sys161 kernel p testbin/test_add_integers
+sys161 kernel p testbin/test_sum_integers
 ```
 
 The expected output (considering the hardcoded input values given in these instructions) is:
