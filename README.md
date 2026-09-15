@@ -84,7 +84,7 @@ This system call will have number 43 as its ID. If this ID number is being used 
 This system call receives two integers as input and returns their sum (i.e., `sum = a + b`). 
 The implementation is a bit more involved than the implementation of the `hello()` system call. First, the function accepts two input arguments. Another difference is that the user-level version of `add_two_numbers()` returns an integer value (i.e., the sum of the two input arguments). 
 
-The handling of the return value of the system call is important in this case. In the system-call handler (i.e., the file `syscall.c` that has the `switch/case` block), the call to the kernel-level implementation must return an integer value that is either 0 (i.e., success) or nonzero (i.e., an error code). Given this restriction, the return value of the kernel-level prototype cannot be the sum of the numbers. To be able to acquire the value of the sum from the kernel-level function, you will pass the return variable (i.e., `retval`) as an input argument by *reference* to the kernel-version of `add_three_integers`. Passing an argument by reference in C-language is done by passing the address of the variable. 
+The handling of the return value of the system call is important in this case. In the system-call handler (i.e., the file `syscall.c` that has the `switch/case` block), the call to the kernel-level implementation must return an integer value that is either 0 (i.e., success) or nonzero (i.e., an error code). Given this restriction, the return value of the kernel-level prototype cannot be the sum of the numbers. To be able to acquire the value of the sum from the kernel-level function, you will pass the return variable (i.e., `retval`) as an input argument by *reference* to the kernel-version of `add_two_integers`. Passing an argument by reference in C-language is done by passing the address of the variable. 
 
 The prototype of the kernel-level function will then be `int sys_add_two_integers(int a, int b, int *retval)`. Note that, in this case, the prototype of the user-level function (i.e., the function that is called by the user-level test program) which is declared as `int add_two_integers(int a, int b)` differs from the kernel-level version by an extra input argument (i.e., the reference to the `retval` variable). This difference will not cause any problems, as long as the list of argument types are placed in the order matching the arguments of the user-level prototype.
 
@@ -107,7 +107,7 @@ int sys_add_two_integers(int a, int b, int* retval_ptr)
 }
 ```
 
-Note that, when calling the function, the address of `retval` is passed as an argument to the function. This argument address is stored in the pointer-to-an-integer variable declared as `int* retval_ptr`. When inside the `sys_add_three_integers` function, assigning a value to the memory location pointed by `retval_ptr` is done by using by dereferencing the pointer, i.e., `*retval_ptr = s1 + s2;`  
+Note that, when calling the function, the address of `retval` is passed as an argument to the function. This argument address is stored in the pointer-to-an-integer variable declared as `int* retval_ptr`. When inside the `sys_add_two_integers` function, assigning a value to the memory location pointed by `retval_ptr` is done by using by dereferencing the pointer, i.e., `*retval_ptr = s1 + s2;`  
 
 ## **Syscall 2**(user-level prototype): `int print_int(const char *msg, int x)`
 
