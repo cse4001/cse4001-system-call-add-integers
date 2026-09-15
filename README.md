@@ -124,11 +124,11 @@ int print_int(const char *msg, int x) {
 }
 ```
 
-The executable file of the test program must be named `test_sum_integers`. The code to be implemented in the test program is given as follows.
+The executable file of the test program must be named `test_add_integers`. The code to be implemented in the test program is given as follows.
 
 ## Test program (for both functions)  
 
-This is the user-level test program (i.e., `test_sum_integers.c`) to test both functions: 
+This is the user-level test program (i.e., `test_add_integers.c`) to test both functions: 
 
 ```c
 #include <unistd.h> 
@@ -149,7 +149,7 @@ int main(){
 To test the system call, just run the following command: 
 
 ```bash
-sys161 kernel p testbin/test_sum_integers
+sys161 kernel p testbin/test_add_integers
 ```
 
 The expected output (considering the hardcoded input values given in these instructions) is:
